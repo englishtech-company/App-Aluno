@@ -1,0 +1,34 @@
+{
+  "name": "englishtech-student-portal",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "run-p type-check \"build-only {@}\" --",
+    "preview": "vite preview",
+    "build-only": "vite build",
+    "type-check": "vue-tsc --build --force"
+  },
+  "dependencies": {
+    "pdfjs-dist": "4.10.38",
+    "pinia": "2.1.7",
+    "vue": "3.4.27",
+    "vue-router": "4.3.2"
+  },
+  "devDependencies": {
+    "@tsconfig/node20": "20.1.4",
+    "@types/node": "20.14.2",
+    "@vitejs/plugin-vue": "5.0.5",
+    "@vue/tsconfig": "0.5.1",
+    "npm-run-all2": "6.2.0",
+    "typescript": "5.4.5",
+    "vite": "5.2.13",
+    "vue-tsc": "2.0.21"
+  },
+  "overrides": {
+    "@volar/language-core": "2.3.0",
+    "@volar/source-map": "2.3.0",
+    "@volar/typescript": "2.3.0"
+  }
+}
