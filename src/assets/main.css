@@ -38,14 +38,14 @@
   --t-lilac-bg: #c9ccfb;
   --t-lilac-fg: #1b1220;
   --t-lilac-soft: rgba(27, 18, 32, 0.68);
-  --t-butter-bg: #f6da6e;
+  --t-butter-bg: #a6a9ff;
   --t-butter-fg: #1b1220;
   --t-butter-soft: rgba(27, 18, 32, 0.68);
   --t-ink-bg: #1b1220;
   --t-ink-fg: #ffffff;
   --t-ink-soft: rgba(255, 255, 255, 0.7);
-  --butter: #f6da6e;
-  --butter-edge: #c9a92c;
+  --butter: #a6a9ff;
+  --butter-edge: #6c70d9;
   --lilac: #c9ccfb;
 
   /* Ink (seleção ativa: abas, dock) */
@@ -114,9 +114,9 @@
     --t-lilac-bg: #343372;
     --t-lilac-fg: #eceeff;
     --t-lilac-soft: rgba(236, 238, 255, 0.72);
-    --t-butter-bg: #4d3f10;
-    --t-butter-fg: #ffeaa3;
-    --t-butter-soft: rgba(255, 234, 163, 0.74);
+    --t-butter-bg: #34377f;
+    --t-butter-fg: #e6e7ff;
+    --t-butter-soft: rgba(230, 231, 255, 0.74);
     --t-ink-bg: #2a2030;
     --lilac: #8e92f5;
 

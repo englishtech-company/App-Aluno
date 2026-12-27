@@ -46,7 +46,7 @@ const label = computed(() => formatDate(props.value));
 .leaf-light {
   --leaf-top: var(--butter);
   --leaf-top-fg: #1b1220;
-  --leaf-body: #fffdf6;
+  --leaf-body: #ffffff;
   --leaf-body-fg: #1b1220;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
 }
