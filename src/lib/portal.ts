@@ -11,6 +11,7 @@ import type {
   MakeupSummary,
   Paginated,
   PixPayment,
+  PixStatus,
   Profile,
   ProfileUpdate,
   StudentDocument,
@@ -126,6 +127,15 @@ export async function acceptTerms(): Promise<TermsStatus> {
 export async function getPix(chargeId: number): Promise<PixPayment> {
   const response = await api<ApiEnvelope & { pix: PixPayment }>(`${BASE}/charges/${chargeId}/pix`);
   return response.pix;
+}
+
+/** Consulta o gateway; quando o PIX é pago devolve a cobrança já atualizada. */
+export async function getPixStatus(
+  chargeId: number
+): Promise<{ status: PixStatus; charge: ChargeDetail }> {
+  return api<ApiEnvelope & { status: PixStatus; charge: ChargeDetail }>(
+    `${BASE}/charges/${chargeId}/pix/status`
+  );
 }
 
 /** Baixa de demonstração (só existe enquanto o PIX for fictício). */

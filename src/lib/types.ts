@@ -231,10 +231,14 @@ export type TermsStatus = {
   term: TermsDocument | null;
 };
 
+export type PixStatus = "pending" | "paid" | "expired" | "cancelled" | "refunded" | "review";
+
 export type PixPayment = {
   demo: boolean;
+  status: PixStatus;
   charge_id: number;
   amount: string;
-  qr_image: string;
-  copy_paste: string;
+  expires_at: string | null;
+  qr_image: string | null;
+  copy_paste: string | null;
 };
