@@ -106,7 +106,7 @@
               </p>
               <RouterLink
                 :to="{ name: 'ChargeDetail', params: { id: dashboard.financial.next_charge.id } }"
-                class="btn btn-butter btn-block ticket-cta"
+                class="btn btn-primary btn-block ticket-cta"
               >
                 Pagar com PIX <AppIcon name="arrow-right" :size="18" />
               </RouterLink>

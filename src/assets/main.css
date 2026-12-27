@@ -51,8 +51,8 @@
   /* Ink (seleção ativa: abas, dock) */
   --ink-bg: #1b1220;
   --ink-fg: #ffffff;
-  --dock-bg: #1b1220;
-  --dock-fg: rgba(255, 255, 255, 0.62);
+  --dock-bg: #ffffff;
+  --dock-fg: #7a6d80;
 
   /* Status */
   --success: #17724a;
@@ -123,6 +123,7 @@
     --ink-bg: #dcdeff;
     --ink-fg: #1b1220;
     --dock-bg: #2a2030;
+    --dock-fg: rgba(255, 255, 255, 0.62);
 
     --success: #66d6a0;
     --success-soft: #14301f;

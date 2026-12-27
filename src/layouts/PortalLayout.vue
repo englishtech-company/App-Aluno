@@ -348,8 +348,9 @@ async function logout() {
 
 .dock-link.active {
   flex-grow: 2.7;
-  background: var(--butter);
-  color: #1b1220;
+  background: var(--btn-bg);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--btn-edge);
 }
 
 .dock-label {
