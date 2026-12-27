@@ -102,7 +102,7 @@
               <p class="ticket-amount display tabular">{{ formatMoney(dashboard.financial.next_charge.total_due) }}</p>
               <p class="ticket-meta">
                 <span class="muted">{{ formatDate(dashboard.financial.next_charge.due_date) }}</span>
-                <StatusBadge v-bind="chargeStatus(dashboard.financial.next_charge.status)" tilt />
+                <StatusBadge v-bind="chargeStatus(dashboard.financial.next_charge.status)" />
               </p>
               <RouterLink
                 :to="{ name: 'ChargeDetail', params: { id: dashboard.financial.next_charge.id } }"
@@ -648,7 +648,6 @@ a.hero:active {
   background: var(--success-soft);
   color: var(--success);
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--success) 40%, transparent);
-  transform: rotate(-8deg);
   flex-shrink: 0;
 }
 

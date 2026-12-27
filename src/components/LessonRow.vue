@@ -15,7 +15,7 @@
       <p v-if="showObservation && lesson.observation" class="lesson-note">{{ lesson.observation }}</p>
     </div>
 
-    <StatusBadge class="lesson-status" v-bind="status" tilt />
+    <StatusBadge class="lesson-status" v-bind="status" />
   </div>
 </template>
 

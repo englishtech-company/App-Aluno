@@ -656,7 +656,7 @@ img {
   border-color: color-mix(in srgb, var(--info) 30%, transparent);
 }
 
-/* Status como carimbo: contorno, caixa-alta, levemente inclinado quando .badge-tilt */
+/* Status como carimbo: contorno, caixa-alta */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -672,9 +672,6 @@ img {
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 38%, transparent);
 }
 
-.badge-tilt {
-  transform: rotate(-3deg);
-}
 
 .badge-count {
   letter-spacing: 0.02em;

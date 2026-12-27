@@ -33,7 +33,7 @@
         <p class="summary-next-date display">{{ formatDate(summary.next_charge.due_date) }}</p>
         <div class="summary-next-foot">
           <span class="tabular">{{ formatMoney(summary.next_charge.total_due) }}</span>
-          <StatusBadge v-bind="chargeStatus(summary.next_charge.status)" tilt />
+          <StatusBadge v-bind="chargeStatus(summary.next_charge.status)" />
         </div>
       </RouterLink>
     </section>
@@ -54,7 +54,7 @@
               </div>
               <div class="charge-amount">
                 <p class="tabular charge-value">{{ formatMoney(isOpen(charge) ? charge.total_due : charge.expected_amount) }}</p>
-                <StatusBadge v-bind="chargeStatus(charge.status)" tilt />
+                <StatusBadge v-bind="chargeStatus(charge.status)" />
               </div>
               <AppIcon name="chevron-right" :size="18" class="soft chevron" />
             </RouterLink>
