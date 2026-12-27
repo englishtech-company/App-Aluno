@@ -92,10 +92,15 @@ onBeforeUnmount(() => {
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 0;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.bell-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
 }
 
 .bell-badge {
@@ -106,8 +111,8 @@ onBeforeUnmount(() => {
   height: 18px;
   padding: 0 5px;
   border-radius: 9px;
-  background: #ff5d73;
-  border: 2px solid #600123;
+  background: #e8465f;
+  border: 2px solid var(--bg);
   color: #fff;
   font-size: 0.65rem;
   font-weight: 800;
@@ -122,7 +127,8 @@ onBeforeUnmount(() => {
   max-height: 70dvh;
   overflow-y: auto;
   color: var(--text);
-  box-shadow: 0 18px 40px -12px rgba(48, 10, 24, 0.35);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .bell-bottom .bell-panel {

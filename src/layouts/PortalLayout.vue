@@ -2,10 +2,10 @@
   <div class="shell">
     <!-- Sidebar (desktop) -->
     <aside class="sidebar" aria-label="Menu principal">
-      <RouterLink :to="{ name: 'Dashboard' }" class="sidebar-brand">
-        <img src="/brand/logowhite.png" alt="EnglishTech" width="200" height="50" />
+      <RouterLink :to="{ name: 'Dashboard' }" class="brandmark" aria-label="EnglishTech · início">
+        <img src="/brand/iconewhite.png" alt="" width="44" height="44" />
+        <span class="wordmark">ENGLISH<b>TECH</b></span>
       </RouterLink>
-      <p class="sidebar-caption">Área do aluno</p>
 
       <nav class="sidebar-nav">
         <RouterLink
@@ -15,7 +15,7 @@
           class="sidebar-link"
           :class="{ active: isActive(item) }"
         >
-          <AppIcon :name="item.icon" />
+          <AppIcon :name="item.icon" :size="22" />
           <span>{{ item.label }}</span>
         </RouterLink>
       </nav>
@@ -36,12 +36,12 @@
     </aside>
 
     <div class="main">
-      <!-- Topbar (mobile) -->
+      <!-- Topo (mobile) -->
       <header class="topbar">
-        <RouterLink :to="{ name: 'Dashboard' }" class="topbar-brand" aria-label="Início">
-          <img src="/brand/iconewhite.png" alt="" width="34" height="34" />
+        <RouterLink :to="{ name: 'Dashboard' }" class="brandmark" aria-label="EnglishTech · início">
+          <img src="/brand/iconewhite.png" alt="" width="38" height="38" />
+          <span class="wordmark">ENGLISH<b>TECH</b></span>
         </RouterLink>
-        <span class="topbar-title">{{ route.meta.title }}</span>
         <NotificationBell />
       </header>
 
@@ -56,17 +56,18 @@
       </main>
     </div>
 
-    <!-- Bottom nav (mobile) -->
-    <nav class="bottom-nav" aria-label="Navegação">
+    <!-- Dock flutuante (mobile): o item ativo se expande e mostra o nome -->
+    <nav class="dock" aria-label="Navegação">
       <RouterLink
         v-for="item in bottomItems"
         :key="item.name"
         :to="{ name: item.name }"
-        class="bottom-link"
+        class="dock-link"
         :class="{ active: isActive(item, true) }"
+        :aria-label="item.label"
       >
         <AppIcon :name="item.icon" :size="22" />
-        <span>{{ item.short ?? item.label }}</span>
+        <span class="dock-label">{{ item.short ?? item.label }}</span>
       </RouterLink>
     </nav>
   </div>
@@ -124,6 +125,33 @@ async function logout() {
   min-height: 100dvh;
 }
 
+/* ---------- Marca ---------- */
+
+.brandmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandmark img {
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* "ENGLISH" em vinho + "TECH" em lavanda, como no logo */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.02rem;
+  letter-spacing: 0.14em;
+  color: var(--brand);
+}
+
+.wordmark b {
+  font-weight: 800;
+  color: var(--lilac);
+}
+
 /* ---------- Sidebar (desktop) ---------- */
 
 .sidebar {
@@ -137,9 +165,8 @@ async function logout() {
     width: var(--sidebar-w);
     display: flex;
     flex-direction: column;
-    padding: 24px 16px 16px;
-    background: #600123;
-    color: #fff;
+    gap: 28px;
+    padding: 28px 20px 20px;
     z-index: 20;
   }
 
@@ -148,58 +175,45 @@ async function logout() {
   }
 }
 
-.sidebar-brand img {
-  width: 200px;
-  height: auto;
-  margin: 0 auto;
-}
-
-.sidebar-caption {
-  text-align: center;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
-  margin: 6px 0 28px;
-  font-weight: 600;
-}
-
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   flex: 1;
 }
 
 .sidebar-link {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  color: rgba(255, 255, 255, 0.78);
-  font-weight: 600;
-  font-size: 0.95rem;
+  gap: 14px;
+  padding: 0 16px;
+  min-height: 50px;
+  border-radius: 16px;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.97rem;
   transition: background-color 0.15s, color 0.15s;
 }
 
 .sidebar-link:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  background: var(--surface);
+  color: var(--text);
 }
 
 .sidebar-link.active {
-  background: #fff;
-  color: #600123;
+  background: var(--btn-bg);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--btn-edge);
 }
 
 .sidebar-user {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   padding: 10px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
 .sidebar-user-info {
@@ -213,13 +227,14 @@ async function logout() {
 .avatar {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: #a6a9ff;
-  color: #2a1050;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--lilac);
+  color: #1b1220;
+  font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   flex-shrink: 0;
 }
 
@@ -241,28 +256,28 @@ async function logout() {
 }
 
 .sidebar-user-text small {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-soft);
   font-size: 0.75rem;
 }
 
 .sidebar-logout {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--text-muted);
   flex-shrink: 0;
 }
 
 .sidebar-logout:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: var(--danger-soft);
+  color: var(--danger);
 }
 
-/* ---------- Topbar (mobile) ---------- */
+/* ---------- Topo (mobile) ---------- */
 
 .topbar {
   position: sticky;
@@ -270,26 +285,11 @@ async function logout() {
   z-index: 20;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
   height: calc(var(--topbar-h) + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) var(--gutter) 0;
-  background: #600123;
-  color: #fff;
-}
-
-.topbar-brand img {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-}
-
-.topbar-title {
-  flex: 1;
-  font-weight: 700;
-  font-size: 1.05rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  background: var(--bg);
 }
 
 @media (min-width: 1024px) {
@@ -298,72 +298,76 @@ async function logout() {
   }
 }
 
-/* ---------- Content ---------- */
+/* ---------- Conteúdo ---------- */
 
 .content {
-  padding-bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom) + 8px);
+  padding-bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom) + 12px);
 }
 
 @media (min-width: 1024px) {
   .content {
-    padding-bottom: 24px;
+    padding-bottom: 32px;
   }
 }
 
-/* ---------- Bottom nav (mobile) ---------- */
+/* ---------- Dock (mobile) ---------- */
 
-.bottom-nav {
+.dock {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
   z-index: 30;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  height: calc(var(--bottomnav-h) + env(safe-area-inset-bottom));
-  padding-bottom: env(safe-area-inset-bottom);
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  box-shadow: 0 -6px 20px -12px rgba(48, 10, 24, 0.25);
+  display: flex;
+  gap: 4px;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 7px;
+  border-radius: 28px;
+  background: var(--dock-bg);
+  box-shadow: 0 20px 36px -14px rgba(27, 18, 32, 0.6);
 }
 
 @media (min-width: 1024px) {
-  .bottom-nav {
+  .dock {
     display: none;
   }
 }
 
-.bottom-link {
+.dock-link {
+  flex: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  color: var(--text-soft);
-  font-size: 0.7rem;
-  font-weight: 600;
-  position: relative;
+  gap: 8px;
+  height: 52px;
+  border-radius: 21px;
+  color: var(--dock-fg);
+  transition: flex-grow 0.32s cubic-bezier(0.3, 0.8, 0.3, 1), background-color 0.2s, color 0.2s;
 }
 
-.bottom-link.active {
-  color: var(--brand);
+.dock-link.active {
+  flex-grow: 2.7;
+  background: var(--butter);
+  color: #1b1220;
 }
 
-.bottom-link.active::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 28px;
-  height: 3px;
-  border-radius: 0 0 3px 3px;
-  background: var(--brand);
+.dock-label {
+  display: none;
+  font-weight: 800;
+  font-size: 0.84rem;
+  white-space: nowrap;
 }
 
-/* ---------- Transitions ---------- */
+.dock-link.active .dock-label {
+  display: inline;
+}
+
+/* ---------- Transições ---------- */
 
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.15s ease;
+  transition: opacity 0.14s ease;
 }
 
 .fade-enter-from,

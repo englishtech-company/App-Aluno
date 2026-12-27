@@ -9,19 +9,17 @@
 
     <!-- Resumo -->
     <section class="summary" aria-label="Resumo financeiro">
-      <div class="card summary-main" :class="{ danger: (summary?.overdue_count ?? 0) > 0 }">
-        <p class="summary-label">Total em aberto</p>
-        <div v-if="!summary" class="skeleton" style="height: 36px; width: 60%" />
-        <p v-else class="summary-total tabular">{{ formatMoney(summary.total_due) }}</p>
+      <div class="tile tile-wine circuit summary-main">
+        <p class="eyebrow tile-soft">Total em aberto</p>
+        <div v-if="!summary" class="skeleton" style="height: 48px; width: 60%" />
+        <p v-else class="summary-total display tabular">{{ formatMoney(summary.total_due) }}</p>
         <p v-if="summary" class="summary-sub">
           <span v-if="summary.open_count === 0" class="all-paid">
             <AppIcon name="check-circle" :size="16" /> Nenhuma mensalidade pendente
           </span>
           <template v-else>
             {{ summary.open_count }} {{ summary.open_count === 1 ? "mensalidade" : "mensalidades" }} em aberto
-            <template v-if="summary.overdue_count">
-              · <strong>{{ summary.overdue_count }} vencida(s)</strong>
-            </template>
+            <span v-if="summary.overdue_count" class="late-chip">{{ summary.overdue_count }} vencida(s)</span>
           </template>
         </p>
       </div>
@@ -29,13 +27,13 @@
       <RouterLink
         v-if="summary?.next_charge"
         :to="{ name: 'ChargeDetail', params: { id: summary.next_charge.id } }"
-        class="card summary-next"
+        class="tile tile-butter circuit summary-next"
       >
-        <p class="summary-label">Próximo vencimento</p>
-        <p class="summary-next-date">{{ formatDate(summary.next_charge.due_date) }}</p>
+        <p class="eyebrow tile-soft">Próximo vencimento</p>
+        <p class="summary-next-date display">{{ formatDate(summary.next_charge.due_date) }}</p>
         <div class="summary-next-foot">
           <span class="tabular">{{ formatMoney(summary.next_charge.total_due) }}</span>
-          <StatusBadge v-bind="chargeStatus(summary.next_charge.status)" />
+          <StatusBadge v-bind="chargeStatus(summary.next_charge.status)" tilt />
         </div>
       </RouterLink>
     </section>
@@ -49,16 +47,14 @@
         <ul class="list" :class="{ dimmed: loading }">
           <li v-for="charge in charges.data" :key="charge.id">
             <RouterLink :to="{ name: 'ChargeDetail', params: { id: charge.id } }" class="charge-row">
-              <span class="charge-icon" :class="`tone-${chargeStatus(charge.status).tone}`">
-                <AppIcon name="receipt" :size="20" />
-              </span>
+              <DateLeaf :value="charge.due_date" :tone="leafTone(charge)" />
               <div class="charge-info">
                 <p class="charge-title">{{ monthLabel(charge.due_date) }}</p>
                 <p class="muted small">Vence em {{ formatDate(charge.due_date) }}</p>
               </div>
               <div class="charge-amount">
-                <p class="tabular">{{ formatMoney(isOpen(charge) ? charge.total_due : charge.expected_amount) }}</p>
-                <StatusBadge v-bind="chargeStatus(charge.status)" />
+                <p class="tabular charge-value">{{ formatMoney(isOpen(charge) ? charge.total_due : charge.expected_amount) }}</p>
+                <StatusBadge v-bind="chargeStatus(charge.status)" tilt />
               </div>
               <AppIcon name="chevron-right" :size="18" class="soft chevron" />
             </RouterLink>
@@ -83,6 +79,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from "vue";
 import AppIcon from "@/components/AppIcon.vue";
+import DateLeaf from "@/components/DateLeaf.vue";
 import EmptyState from "@/components/EmptyState.vue";
 import ErrorState from "@/components/ErrorState.vue";
 import PagerControl from "@/components/PagerControl.vue";
@@ -108,6 +105,11 @@ const error = ref("");
 
 const OPEN = ["open", "partial", "overdue", "partial_overdue"];
 const isOpen = (charge: Charge) => OPEN.includes(charge.status);
+
+function leafTone(charge: Charge) {
+  if (!isOpen(charge)) return "muted" as const;
+  return chargeStatus(charge.status).tone === "danger" ? ("light" as const) : ("brand" as const);
+}
 
 function monthLabel(value: string | null) {
   const date = parseDate(value);
@@ -149,33 +151,40 @@ onMounted(load);
 }
 
 .summary-main {
-  padding: 20px;
-  background: #600123;
-  border-color: #600123;
-  color: #fff;
-  background-image: radial-gradient(circle at 90% 10%, rgba(166, 169, 255, 0.3), transparent 50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px;
 }
 
 .summary-main .skeleton {
   opacity: 0.3;
 }
 
-.summary-label {
-  font-size: 0.82rem;
-  font-weight: 600;
-  opacity: 0.8;
-}
-
 .summary-total {
-  font-size: 2rem;
+  font-size: 3rem;
   font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
   margin: 4px 0;
-  letter-spacing: -0.02em;
 }
 
 .summary-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   font-size: 0.9rem;
-  opacity: 0.9;
+  font-weight: 600;
+}
+
+.late-chip {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #e8465f;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
 }
 
 .all-paid {
@@ -189,21 +198,18 @@ onMounted(load);
   flex-direction: column;
   justify-content: space-between;
   gap: 6px;
-  padding: 20px;
+  padding: 22px;
+  transition: transform 0.15s;
 }
 
-.summary-next:hover {
-  border-color: var(--brand);
-}
-
-.summary-next .summary-label {
-  color: var(--text-muted);
-  opacity: 1;
+.summary-next:active {
+  transform: scale(0.98);
 }
 
 .summary-next-date {
-  font-size: 1.35rem;
+  font-size: 2rem;
   font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
 .summary-next-foot {
@@ -211,12 +217,15 @@ onMounted(load);
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
 }
 
 .charge-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
+  padding-block: 14px;
   align-items: center;
   gap: 12px;
   padding: 14px 18px;
@@ -227,19 +236,18 @@ onMounted(load);
   background: var(--surface-muted);
 }
 
-.charge-icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-}
-
 .charge-title {
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.charge-value {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .charge-amount {

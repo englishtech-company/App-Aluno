@@ -4,7 +4,8 @@
       <img src="/brand/logo-transparent.png" alt="EnglishTech" class="logo" width="361" height="427" />
 
       <div class="login-head">
-        <h1>Área do aluno</h1>
+        <p class="eyebrow">Hello · Olá</p>
+        <h1 class="display">Área do aluno</h1>
         <p class="muted">Entre com seu e-mail e senha da escola.</p>
       </div>
 
@@ -61,10 +62,6 @@
           {{ auth.loading ? "Entrando..." : "Entrar" }}
         </button>
       </form>
-
-      <p class="login-help soft small">
-        Esqueceu a senha ou ainda não tem acesso? Fale com a secretaria da escola.
-      </p>
     </main>
   </div>
 </template>
@@ -118,9 +115,18 @@ async function submit() {
   align-items: center;
   justify-content: center;
   padding: calc(env(safe-area-inset-top) + 24px) 16px calc(env(safe-area-inset-bottom) + 24px);
-  background:
-    radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.14), transparent 55%),
-    linear-gradient(160deg, #8a1a3f 0%, #600123 45%, #3d0016 100%);
+  position: relative;
+  background: #600123;
+}
+
+.login::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--circuit-dark);
+  background-size: 420px;
+  opacity: 0.9;
+  pointer-events: none;
 }
 
 /* Card sempre claro, mesmo no modo escuro: o logo vinho precisa de fundo claro. */
@@ -128,6 +134,12 @@ async function submit() {
   --brand: #600123;
   --brand-strong: #4a011c;
   --surface: #ffffff;
+  --field: #efecf3;
+  --btn-bg: #600123;
+  --btn-edge: #330011;
+  --accent: #5d61d6;
+  --accent-soft: #e7e8fd;
+  --lilac: #c9ccfb;
   --surface-muted: #faf7f8;
   --border: #ece3e6;
   --border-strong: #ddd0d5;
@@ -147,9 +159,11 @@ async function submit() {
   flex-direction: column;
   gap: 18px;
   padding: 32px 24px 28px;
-  border-radius: 24px;
+  position: relative;
+  border-radius: 32px;
   background: var(--surface);
-  box-shadow: 0 24px 60px -24px rgba(20, 0, 8, 0.6);
+  border-bottom: 8px solid var(--lilac, #c9ccfb);
+  box-shadow: 0 24px 60px -24px rgba(20, 0, 8, 0.7);
 }
 
 @media (min-width: 480px) {
@@ -169,8 +183,11 @@ async function submit() {
 }
 
 .login-head h1 {
-  font-size: 1.5rem;
+  margin-top: 4px;
+  font-size: 2.1rem;
   font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
 
 .login-head p {
@@ -219,9 +236,5 @@ async function submit() {
 .alert > svg {
   flex-shrink: 0;
   margin-top: 2px;
-}
-
-.login-help {
-  text-align: center;
 }
 </style>
