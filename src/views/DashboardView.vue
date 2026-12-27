@@ -559,7 +559,7 @@ a.hero:active {
 }
 
 .ticket-open { border-top-color: var(--lilac); }
-.ticket-late { border-top-color: var(--danger); }
+.ticket-late { border-top-color: var(--brand); }
 .ticket-ok { border-top-color: var(--success); }
 
 .ticket-main {
@@ -578,7 +578,7 @@ a.hero:active {
 }
 
 .ticket-late .ticket-amount {
-  color: var(--danger);
+  color: var(--brand);
 }
 
 .ticket-meta {
@@ -620,7 +620,7 @@ a.hero:active {
 .ticket-foot::after { right: -12px; }
 
 .late-note {
-  color: var(--danger);
+  color: var(--brand);
   font-weight: 700;
 }
 
